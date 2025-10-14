@@ -1,0 +1,497 @@
+{% extends "base.html" %}
+
+{% block title %}Executive Dashboard - VOCA AI{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Executive Command Center</h1>
+            <p class="text-gray-600">Real-time insights to steer company direction while keeping culture strong</p>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow p-6 stat-card">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Culture Score</p>
+                        <p class="text-3xl font-bold text-purple-600" id="culture-score">--</p>
+                    </div>
+                    <i class="fas fa-heart text-purple-500 text-3xl"></i>
+                </div>
+                <p class="text-xs text-green-600 mt-2">
+                    <i class="fas fa-arrow-up"></i> <span id="culture-trend">Loading...</span>
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow p-6 stat-card">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Decision Readiness</p>
+                        <p class="text-3xl font-bold text-blue-600" id="decision-score">--</p>
+                    </div>
+                    <i class="fas fa-brain text-blue-500 text-3xl"></i>
+                </div>
+                <p class="text-xs text-gray-600 mt-2">
+                    <span id="active-decisions">--</span> active decisions
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow p-6 stat-card">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Leadership Impact</p>
+                        <p class="text-3xl font-bold text-indigo-600" id="leadership-score">--</p>
+                    </div>
+                    <i class="fas fa-bullhorn text-indigo-500 text-3xl"></i>
+                </div>
+                <p class="text-xs text-gray-600 mt-2">
+                    Communication reach: <span id="comm-reach">--</span>%
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow p-6 stat-card">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-gray-600">Risk Level</p>
+                        <p class="text-3xl font-bold text-orange-600" id="risk-level">--</p>
+                    </div>
+                    <i class="fas fa-shield-alt text-orange-500 text-3xl"></i>
+                </div>
+                <p class="text-xs text-gray-600 mt-2">
+                    <span id="risk-signals">--</span> signals detected
+                </p>
+            </div>
+        </div>
+        
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+            <!-- Org Knowledge Base -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-gray-900">
+                        <i class="fas fa-network-wired text-purple-500 mr-2"></i>
+                        Org Knowledge Base
+                    </h2>
+                    <span class="pulse-dot inline-block w-3 h-3 bg-green-500 rounded-full"></span>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-gray-900" id="total-teams">--</p>
+                        <p class="text-xs text-gray-600">Teams</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-gray-900" id="total-employees">--</p>
+                        <p class="text-xs text-gray-600">Employees</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-gray-900" id="knowledge-articles">--</p>
+                        <p class="text-xs text-gray-600">Articles</p>
+                    </div>
+                </div>
+                
+                <h3 class="text-sm font-semibold text-gray-700 mb-3">Knowledge Flow</h3>
+                <div class="space-y-3">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">Top-Down</span>
+                            <span class="font-semibold" id="flow-topdown">--</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-purple-600 h-2 rounded-full progress-bar" id="bar-topdown" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">Bottom-Up</span>
+                            <span class="font-semibold" id="flow-bottomup">--</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-blue-600 h-2 rounded-full progress-bar" id="bar-bottomup" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">Cross-Team</span>
+                            <span class="font-semibold" id="flow-crossteam">--</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-600 h-2 rounded-full progress-bar" id="bar-crossteam" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="text-sm font-semibold text-gray-700 mt-6 mb-3">Recent Updates</h3>
+                <div class="space-y-2" id="recent-updates">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Culture Alignment -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-gray-900">
+                        <i class="fas fa-compass text-purple-500 mr-2"></i>
+                        Culture Alignment
+                    </h2>
+                    <span class="text-sm font-semibold text-purple-600">AI-Powered</span>
+                </div>
+                
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm text-gray-600">Overall Alignment</span>
+                        <span class="text-2xl font-bold text-purple-600" id="overall-alignment">--</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3">
+                        <div class="bg-gradient-to-r from-purple-600 to-pink-600 h-3 rounded-full progress-bar" id="bar-overall" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div class="text-center p-3 bg-purple-50 rounded-lg">
+                        <p class="text-xl font-bold text-purple-600" id="mission-align">--</p>
+                        <p class="text-xs text-gray-600">Mission</p>
+                    </div>
+                    <div class="text-center p-3 bg-blue-50 rounded-lg">
+                        <p class="text-xl font-bold text-blue-600" id="vision-align">--</p>
+                        <p class="text-xs text-gray-600">Vision</p>
+                    </div>
+                    <div class="text-center p-3 bg-pink-50 rounded-lg">
+                        <p class="text-xl font-bold text-pink-600" id="values-align">--</p>
+                        <p class="text-xs text-gray-600">Values</p>
+                    </div>
+                </div>
+                
+                <h3 class="text-sm font-semibold text-gray-700 mb-3">By Department</h3>
+                <div class="space-y-3" id="dept-alignment">
+                    <!-- Populated by JavaScript -->
+                </div>
+                
+                <h3 class="text-sm font-semibold text-gray-700 mt-6 mb-3">Key Insights</h3>
+                <div class="space-y-2" id="culture-insights">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decision Readiness -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-gray-900">
+                    <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>
+                    Decision Readiness
+                </h2>
+                <span class="text-sm text-gray-600">Real-time AI Intelligence</span>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="decision-cards">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Leadership Impact & Succession Risk -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Leadership Impact -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-gray-900">
+                        <i class="fas fa-chart-line text-indigo-500 mr-2"></i>
+                        Leadership Impact
+                    </h2>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4 mb-6">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-indigo-600" id="comm-reach-big">--</div>
+                        <div class="text-xs text-gray-600">Reach</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-blue-600" id="msg-clarity">--</div>
+                        <div class="text-xs text-gray-600">Clarity</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-purple-600" id="action-align">--</div>
+                        <div class="text-xs text-gray-600">Alignment</div>
+                    </div>
+                </div>
+                
+                <h3 class="text-sm font-semibold text-gray-700 mb-3">Recent Communications</h3>
+                <div class="space-y-4" id="recent-comms">
+                    <!-- Populated by JavaScript -->
+                </div>
+                
+                <h3 class="text-sm font-semibold text-gray-700 mt-6 mb-3">Decision Impact</h3>
+                <div class="space-y-3" id="decision-impact">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Succession & Risk Signals -->
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold text-gray-900">
+                        <i class="fas fa-exclamation-triangle text-orange-500 mr-2"></i>
+                        Succession & Risk Signals
+                    </h2>
+                    <span class="px-3 py-1 bg-orange-100 text-orange-800 text-xs font-semibold rounded-full" id="overall-risk">--</span>
+                </div>
+                
+                <h3 class="text-sm font-semibold text-gray-700 mb-3">Active Risk Signals</h3>
+                <div class="space-y-4 mb-6" id="talent-risks">
+                    <!-- Populated by JavaScript -->
+                </div>
+                
+                <h3 class="text-sm font-semibold text-gray-700 mb-3">Succession Readiness</h3>
+                <div class="space-y-3 mb-6">
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">C-Level</span>
+                            <span class="font-semibold" id="succ-c">--</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-orange-500 h-2 rounded-full progress-bar" id="bar-succ-c" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">VP-Level</span>
+                            <span class="font-semibold" id="succ-vp">--</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-yellow-500 h-2 rounded-full progress-bar" id="bar-succ-vp" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1">
+                            <span class="text-gray-600">Director-Level</span>
+                            <span class="font-semibold" id="succ-dir">--</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-green-500 h-2 rounded-full progress-bar" id="bar-succ-dir" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="text-sm font-semibold text-gray-700 mb-3">Organizational Bottlenecks</h3>
+                <div class="space-y-2" id="bottlenecks">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Fetch and display data
+    async function loadDashboardData() {
+        try {
+            // Fetch all data in parallel
+            const [orgKnowledge, cultureAlignment, decisionReadiness, leadershipImpact, successionRisk] = await Promise.all([
+                fetch('/api/executive/org-knowledge').then(r => r.json()),
+                fetch('/api/executive/culture-alignment').then(r => r.json()),
+                fetch('/api/executive/decision-readiness').then(r => r.json()),
+                fetch('/api/executive/leadership-impact').then(r => r.json()),
+                fetch('/api/executive/succession-risk').then(r => r.json())
+            ]);
+            
+            // Update quick stats
+            document.getElementById('culture-score').textContent = cultureAlignment.overall_score;
+            document.getElementById('culture-trend').textContent = '+3 pts this week';
+            document.getElementById('decision-score').textContent = decisionReadiness.collective_intelligence_score;
+            document.getElementById('active-decisions').textContent = decisionReadiness.active_decisions;
+            document.getElementById('leadership-score').textContent = leadershipImpact.communication_reach;
+            document.getElementById('comm-reach').textContent = leadershipImpact.communication_reach;
+            document.getElementById('risk-level').textContent = successionRisk.risk_level.toUpperCase();
+            document.getElementById('risk-signals').textContent = successionRisk.talent_risks.length;
+            
+            // Org Knowledge Base
+            document.getElementById('total-teams').textContent = orgKnowledge.total_teams;
+            document.getElementById('total-employees').textContent = orgKnowledge.total_employees;
+            document.getElementById('knowledge-articles').textContent = orgKnowledge.knowledge_articles.toLocaleString();
+            
+            // Knowledge Flow
+            document.getElementById('flow-topdown').textContent = orgKnowledge.knowledge_flow.top_down;
+            document.getElementById('flow-bottomup').textContent = orgKnowledge.knowledge_flow.bottom_up;
+            document.getElementById('flow-crossteam').textContent = orgKnowledge.knowledge_flow.cross_team;
+            
+            setTimeout(() => {
+                document.getElementById('bar-topdown').style.width = orgKnowledge.knowledge_flow.top_down + '%';
+                document.getElementById('bar-bottomup').style.width = orgKnowledge.knowledge_flow.bottom_up + '%';
+                document.getElementById('bar-crossteam').style.width = orgKnowledge.knowledge_flow.cross_team + '%';
+            }, 100);
+            
+            // Recent Updates
+            const updatesHtml = orgKnowledge.recent_updates.map(update => `
+                <div class="flex items-center justify-between p-2 bg-gray-50 rounded">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900">${update.team}</p>
+                        <p class="text-xs text-gray-600">${update.topic}</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="px-2 py-1 text-xs font-semibold rounded ${
+                            update.impact === 'critical' ? 'bg-red-100 text-red-800' :
+                            update.impact === 'high' ? 'bg-orange-100 text-orange-800' :
+                            'bg-blue-100 text-blue-800'
+                        }">${update.impact}</span>
+                        <p class="text-xs text-gray-500 mt-1">${update.timestamp}</p>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('recent-updates').innerHTML = updatesHtml;
+            
+            // Culture Alignment
+            document.getElementById('overall-alignment').textContent = cultureAlignment.overall_score;
+            document.getElementById('mission-align').textContent = cultureAlignment.mission_alignment;
+            document.getElementById('vision-align').textContent = cultureAlignment.vision_alignment;
+            document.getElementById('values-align').textContent = cultureAlignment.values_alignment;
+            
+            setTimeout(() => {
+                document.getElementById('bar-overall').style.width = cultureAlignment.overall_score + '%';
+            }, 100);
+            
+            // Department Alignment
+            const deptHtml = cultureAlignment.by_department.map(dept => `
+                <div class="flex items-center justify-between">
+                    <div class="flex-1">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-sm text-gray-700">${dept.name}</span>
+                            <span class="text-sm font-semibold">${dept.score}</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-purple-600 h-2 rounded-full progress-bar" style="width: ${dept.score}%"></div>
+                        </div>
+                    </div>
+                    <i class="fas fa-${dept.trend === 'up' ? 'arrow-up text-green-500' : dept.trend === 'down' ? 'arrow-down text-red-500' : 'minus text-gray-400'} ml-3"></i>
+                </div>
+            `).join('');
+            document.getElementById('dept-alignment').innerHTML = deptHtml;
+            
+            // Culture Insights
+            const insightsHtml = cultureAlignment.key_insights.map(insight => `
+                <div class="flex items-start p-3 bg-purple-50 rounded">
+                    <i class="fas fa-lightbulb text-purple-500 mr-2 mt-1"></i>
+                    <p class="text-sm text-gray-700">${insight}</p>
+                </div>
+            `).join('');
+            document.getElementById('culture-insights').innerHTML = insightsHtml;
+            
+            // Decision Readiness
+            const decisionHtml = decisionReadiness.recent_decisions.map(decision => `
+                <div class="border-2 ${decision.status === 'ready' ? 'border-green-300 bg-green-50' : decision.status === 'needs_data' ? 'border-red-300 bg-red-50' : 'border-yellow-300 bg-yellow-50'} rounded-lg p-4">
+                    <h3 class="font-semibold text-gray-900 mb-2">${decision.title}</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">AI Recommendation:</span>
+                            <span class="font-semibold ${decision.status === 'ready' ? 'text-green-600' : decision.status === 'needs_data' ? 'text-red-600' : 'text-yellow-600'}">${decision.ai_recommendation}</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-gray-600">Confidence:</span>
+                            <span class="font-semibold">${decision.confidence}%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-${decision.status === 'ready' ? 'green' : decision.status === 'needs_data' ? 'red' : 'yellow'}-600 h-2 rounded-full" style="width: ${decision.confidence}%"></div>
+                        </div>
+                        <div class="flex items-center justify-between text-xs text-gray-600 mt-2">
+                            <span><i class="fas fa-database mr-1"></i>${decision.data_points} data points</span>
+                            <span><i class="fas fa-users mr-1"></i>${decision.stakeholders} stakeholders</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('decision-cards').innerHTML = decisionHtml;
+            
+            // Leadership Impact
+            document.getElementById('comm-reach-big').textContent = leadershipImpact.communication_reach;
+            document.getElementById('msg-clarity').textContent = leadershipImpact.message_clarity;
+            document.getElementById('action-align').textContent = leadershipImpact.action_alignment;
+            
+            const commsHtml = leadershipImpact.recent_communications.map(comm => `
+                <div class="border-l-4 ${comm.sentiment === 'very positive' ? 'border-green-500' : 'border-blue-500'} pl-4 py-2">
+                    <div class="flex items-center justify-between mb-1">
+                        <span class="font-semibold text-gray-900">${comm.type}</span>
+                        <span class="text-xs text-gray-500">${comm.date}</span>
+                    </div>
+                    <div class="text-sm text-gray-600 mb-2">
+                        <span class="mr-3"><i class="fas fa-users mr-1"></i>${comm.reach} reached</span>
+                        <span><i class="fas fa-chart-line mr-1"></i>${comm.engagement}% engaged</span>
+                    </div>
+                    <p class="text-sm text-gray-700 italic">"${comm.ripple_effect}"</p>
+                </div>
+            `).join('');
+            document.getElementById('recent-comms').innerHTML = commsHtml;
+            
+            const impactHtml = leadershipImpact.decision_impact.map(impact => `
+                <div class="flex items-center justify-between p-3 bg-indigo-50 rounded">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900">${impact.decision}</p>
+                        <p class="text-xs text-gray-600">${impact.affected_teams} teams affected</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm font-semibold text-indigo-600">${impact.sentiment}%</p>
+                        <p class="text-xs text-green-600">${impact.velocity_change}</p>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('decision-impact').innerHTML = impactHtml;
+            
+            // Succession & Risk
+            document.getElementById('overall-risk').textContent = successionRisk.risk_level.toUpperCase();
+            
+            const risksHtml = successionRisk.talent_risks.map(risk => `
+                <div class="border-l-4 ${risk.severity === 'high' ? 'border-red-500' : 'border-orange-500'} pl-4 py-3 bg-gray-50 rounded-r">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-semibold text-gray-900">${risk.type}</span>
+                        <span class="px-2 py-1 text-xs font-semibold rounded ${risk.severity === 'high' ? 'bg-red-100 text-red-800' : 'bg-orange-100 text-orange-800'}">${risk.severity.toUpperCase()}</span>
+                    </div>
+                    <p class="text-sm text-gray-700 mb-2">${risk.affected}</p>
+                    <div class="text-xs text-gray-600 mb-2">
+                        ${risk.signals.map(s => `<div class="mb-1">• ${s}</div>`).join('')}
+                    </div>
+                    <div class="flex items-start mt-2 p-2 bg-blue-50 rounded">
+                        <i class="fas fa-lightbulb text-blue-500 mr-2 mt-0.5"></i>
+                        <p class="text-xs text-gray-700">${risk.recommendation}</p>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('talent-risks').innerHTML = risksHtml;
+            
+            // Succession Readiness
+            document.getElementById('succ-c').textContent = successionRisk.succession_readiness['C-level'] + '%';
+            document.getElementById('succ-vp').textContent = successionRisk.succession_readiness['VP-level'] + '%';
+            document.getElementById('succ-dir').textContent = successionRisk.succession_readiness['Director-level'] + '%';
+            
+            setTimeout(() => {
+                document.getElementById('bar-succ-c').style.width = successionRisk.succession_readiness['C-level'] + '%';
+                document.getElementById('bar-succ-vp').style.width = successionRisk.succession_readiness['VP-level'] + '%';
+                document.getElementById('bar-succ-dir').style.width = successionRisk.succession_readiness['Director-level'] + '%';
+            }, 100);
+            
+            // Bottlenecks
+            const bottlenecksHtml = successionRisk.bottlenecks.map(bottleneck => `
+                <div class="flex items-center justify-between p-2 bg-orange-50 rounded">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900">${bottleneck.area}</p>
+                        <p class="text-xs text-gray-600">Owner: ${bottleneck.owner}</p>
+                    </div>
+                    <span class="px-2 py-1 text-xs font-semibold rounded ${bottleneck.impact === 'high' ? 'bg-red-100 text-red-800' : 'bg-orange-100 text-orange-800'}">${bottleneck.impact}</span>
+                </div>
+            `).join('');
+            document.getElementById('bottlenecks').innerHTML = bottlenecksHtml;
+            
+        } catch (error) {
+            console.error('Error loading dashboard data:', error);
+        }
+    }
+    
+    // Load data on page load
+    document.addEventListener('DOMContentLoaded', loadDashboardData);
+    
+    // Refresh data every 30 seconds
+    setInterval(loadDashboardData, 30000);
+</script>
+{% endblock %}

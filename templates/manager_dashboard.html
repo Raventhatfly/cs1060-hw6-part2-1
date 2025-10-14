@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block title %}Manager Dashboard - VOCA AI{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Manager Dashboard</h1>
+            <p class="text-gray-600">Orchestrate talent and ensure team alignment with organizational goals</p>
+        </div>
+        
+        <!-- Placeholder Notice -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-6 mb-8">
+            <div class="flex items-center">
+                <i class="fas fa-info-circle text-blue-500 text-2xl mr-4"></i>
+                <div>
+                    <h2 class="text-lg font-semibold text-blue-900 mb-1">Dashboard Under Development</h2>
+                    <p class="text-blue-700">This dashboard is currently a placeholder. Full features will be implemented in the next phase.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Planned Features -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Feature 1 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-chart-bar text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">Team Performance</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    Real-time insights into team productivity, engagement, and goal progress with AI-powered recommendations.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Performance metrics dashboard</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Goal tracking & OKRs</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Team velocity analytics</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-comments text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">1-on-1 Management</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    Structured tools for effective one-on-one meetings with conversation guides and follow-up tracking.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Meeting templates & agendas</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Action item tracking</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Conversation history</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-rocket text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">Development Planning</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    Create and track personalized development plans for each team member with growth recommendations.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Career path mapping</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Skill gap analysis</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Learning resource curation</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 4 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-bullseye text-yellow-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">Team Alignment</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    Monitor how well your team aligns with company culture, mission, and strategic priorities.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Culture pulse checks</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Strategic alignment score</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Team sentiment analysis</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 5 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-exclamation-circle text-red-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">Early Warning System</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    AI-powered alerts for potential issues like burnout, disengagement, or team conflicts.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Burnout risk detection</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Engagement monitoring</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Conflict prediction</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 6 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-award text-indigo-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">Recognition & Feedback</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    Streamlined tools for giving recognition, collecting feedback, and celebrating wins.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Peer recognition system</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>360-degree feedback</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Win celebration tracker</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Coming Soon Section -->
+        <div class="mt-12 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg shadow-lg p-8 text-white text-center">
+            <i class="fas fa-hourglass-half text-5xl mb-4"></i>
+            <h2 class="text-2xl font-bold mb-2">Coming Soon</h2>
+            <p class="text-blue-100 max-w-2xl mx-auto">
+                We're building powerful tools to help you orchestrate your team's talent and drive exceptional performance. 
+                Stay tuned for updates!
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

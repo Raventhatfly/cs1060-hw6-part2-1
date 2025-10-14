@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+
+{% block title %}Employee Dashboard - VOCA AI{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Employee Dashboard</h1>
+            <p class="text-gray-600">Your personal growth center and contribution tracking platform</p>
+        </div>
+        
+        <!-- Placeholder Notice -->
+        <div class="bg-green-50 border-l-4 border-green-500 p-6 mb-8">
+            <div class="flex items-center">
+                <i class="fas fa-info-circle text-green-500 text-2xl mr-4"></i>
+                <div>
+                    <h2 class="text-lg font-semibold text-green-900 mb-1">Dashboard Under Development</h2>
+                    <p class="text-green-700">This dashboard is currently a placeholder. Full features will be implemented in the next phase.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Planned Features -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Feature 1 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-chart-line text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">Personal Growth</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    Track your professional development journey with personalized goals and skill progression.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Career goals tracking</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Skill development roadmap</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Achievement milestones</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-book-open text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">Learning Paths</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    Access curated learning resources and training programs tailored to your career aspirations.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Personalized courses</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Learning progress tracking</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Certifications & badges</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-tasks text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">Performance & OKRs</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    View your objectives, key results, and performance metrics aligned with company goals.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Personal OKRs dashboard</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Progress visualization</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Performance insights</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 4 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-comment-dots text-yellow-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">Feedback & Reviews</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    Receive and request feedback from peers and managers to accelerate your growth.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>360-degree feedback</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Peer recognition</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Review history</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 5 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-trophy text-red-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">Achievements</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    Celebrate your wins and view your contribution impact across the organization.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Achievement gallery</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Impact metrics</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Recognition timeline</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 6 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-heart text-indigo-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">Wellbeing & Balance</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    Monitor your work-life balance with tools for managing energy and preventing burnout.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Energy level tracking</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Work-life balance score</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Wellness resources</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 7 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-users text-pink-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">Team Collaboration</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    Connect with teammates and contribute to shared goals and knowledge.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Team activity feed</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Knowledge sharing</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Collaboration metrics</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 8 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-compass text-teal-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">Career Navigator</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    AI-powered career guidance and opportunities aligned with your goals and strengths.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Career path suggestions</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Internal opportunities</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Skills gap analysis</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 9 -->
+            <div class="bg-white rounded-lg shadow p-6 opacity-60">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-bullseye text-orange-600 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-900">Culture Connection</h3>
+                </div>
+                <p class="text-gray-600 text-sm mb-4">
+                    Stay connected with company mission, vision, and values through daily engagement.
+                </p>
+                <div class="space-y-2 text-xs text-gray-500">
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Mission alignment score</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Values reflection</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-circle text-gray-400 mr-2"></i>
+                        <span>Company updates feed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Coming Soon Section -->
+        <div class="mt-12 bg-gradient-to-r from-green-500 to-green-600 rounded-lg shadow-lg p-8 text-white text-center">
+            <i class="fas fa-seedling text-5xl mb-4"></i>
+            <h2 class="text-2xl font-bold mb-2">Your Growth Journey Starts Soon</h2>
+            <p class="text-green-100 max-w-2xl mx-auto">
+                We're creating a personalized platform to help you grow, contribute, and thrive in your career. 
+                Your success is our mission!
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
