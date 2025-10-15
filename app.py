@@ -193,3 +193,6 @@ def api_succession_risk():
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)
+
+# Export the app for Vercel
+application = app
